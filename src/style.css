@@ -6,7 +6,6 @@
   --muted: #746b5b;
   --line: #d8cfbe;
   --accent: #16324f;
-  --accent-soft: #d9e6f2;
   --danger: #7f1d1d;
   --shadow: 0 22px 50px rgba(54, 42, 21, 0.12);
 }
@@ -47,31 +46,15 @@ code {
 }
 
 .hero {
-  padding: 8px 0 30px;
-}
-
-.eyebrow {
-  margin: 0 0 10px;
-  color: var(--accent);
-  font: 600 12px/1.2 "Courier New", Courier, monospace;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  padding: 8px 0 24px;
 }
 
 h1 {
-  margin: 0 0 12px;
+  margin: 0;
   max-width: 820px;
   font-size: clamp(2.2rem, 4vw, 3.6rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
-}
-
-.hero-copy {
-  margin: 0;
-  max-width: 800px;
-  color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.65;
 }
 
 .grid {
@@ -101,10 +84,7 @@ h1 {
   font-size: 1.15rem;
 }
 
-.small,
-.preview-note,
-.meta,
-.controls p {
+.small {
   color: var(--muted);
   line-height: 1.55;
 }
@@ -140,11 +120,6 @@ h1 {
 .picker-title {
   font-size: 1rem;
   font-weight: 700;
-}
-
-.picker-subtitle {
-  color: var(--muted);
-  font-size: 0.95rem;
 }
 
 input[type="file"] {
@@ -249,18 +224,6 @@ button:disabled {
   gap: 14px;
   align-items: flex-start;
   justify-content: space-between;
-}
-
-.preview-badge {
-  padding: 9px 12px;
-  border: 1px solid #bfd0df;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font: 600 0.76rem/1 "Courier New", Courier, monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .doc-page {

@@ -4,26 +4,15 @@ import { applyTableGrid, previewFromDocx, safeOutputName } from "./docxTableGrid
 document.querySelector("#app").innerHTML = `
   <div class="shell">
     <section class="hero">
-      <p class="eyebrow">Browser-Only DOCX Utility</p>
-      <h1>Preview a DOCX, then force every table to Word's plain grid.</h1>
-      <p class="hero-copy">
-        This version runs entirely in the browser. Upload a <code>.docx</code>,
-        inspect its paragraphs and tables, then download a converted copy with a
-        simplified Word-style table grid.
-      </p>
+      <h1>DOCX Table Grid</h1>
     </section>
 
     <section class="grid">
       <aside class="panel controls">
         <h2>Upload</h2>
-        <p class="small">
-          Choose a <code>.docx</code> file, preview the structure, and convert it
-          without sending the document to a server.
-        </p>
 
         <label class="picker" for="fileInput" id="dropZone">
           <span class="picker-title">Drop a DOCX here or click to browse</span>
-          <span class="picker-subtitle">Everything stays in your browser.</span>
           <input
             id="fileInput"
             type="file"
@@ -36,7 +25,7 @@ document.querySelector("#app").innerHTML = `
           <button id="convertButton" class="primary" disabled>Convert all tables to Table Grid</button>
         </div>
 
-        <div id="status" class="status">Choose a file to begin.</div>
+        <div id="status" class="status">No file selected.</div>
 
         <div class="stats">
           <div class="stat">
@@ -56,26 +45,16 @@ document.querySelector("#app").innerHTML = `
             <span id="styleReset" class="stat-value">No</span>
           </div>
         </div>
-
-        <p class="meta small">
-          The preview is structural rather than a pixel-perfect Word renderer.
-          The conversion rewrites DOCX XML in the browser and downloads a new file.
-        </p>
       </aside>
 
       <main class="panel preview">
         <div class="preview-head">
-          <div>
-            <h2>Preview</h2>
-            <p class="preview-note small">Paragraphs and tables appear here in document order.</p>
-          </div>
-          <div class="preview-badge">Client-side only</div>
+          <h2>Preview</h2>
         </div>
 
         <div id="previewRoot" class="placeholder">
           <div>
-            <strong>No file loaded yet.</strong>
-            <p class="small">After previewing, tables will appear here in a plain Word-like grid.</p>
+            <strong>No file loaded.</strong>
           </div>
         </div>
       </main>
@@ -119,12 +98,12 @@ function escapeHtml(text) {
     .replaceAll(">", "&gt;");
 }
 
-function renderPlaceholder(title, message) {
+function renderPlaceholder(title, message = "") {
   previewRoot.className = "placeholder";
   previewRoot.innerHTML = `
     <div>
       <strong>${escapeHtml(title)}</strong>
-      <p class="small">${escapeHtml(message)}</p>
+      ${message ? `<p class="small">${escapeHtml(message)}</p>` : ""}
     </div>
   `;
 }
@@ -132,10 +111,7 @@ function renderPlaceholder(title, message) {
 function renderPreview(payload) {
   const blocks = payload.blocks || [];
   if (blocks.length === 0) {
-    renderPlaceholder(
-      "No previewable body content found.",
-      "The file may be empty or contain only unsupported structures."
-    );
+    renderPlaceholder("No previewable body content found.");
     return;
   }
 
@@ -168,14 +144,11 @@ function setSelectedFile(file) {
   resetConversionStats();
 
   if (currentFile) {
-    renderPlaceholder("Ready to preview.", "Use Preview document to inspect the body content.");
+    renderPlaceholder("Ready to preview.");
     setStatus("File selected.");
   } else {
-    renderPlaceholder(
-      "No file loaded yet.",
-      "After previewing, tables will appear here in a plain Word-like grid."
-    );
-    setStatus("Choose a file to begin.");
+    renderPlaceholder("No file loaded.");
+    setStatus("No file selected.");
   }
 
   setBusy(false);
